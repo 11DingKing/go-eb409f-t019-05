@@ -1,0 +1,14 @@
+{
+  "port": 47711,
+  "data_file": "var/microgrid-state.json",
+  "storage_threshold_percent": 20.0,
+  "max_temperature_celsius": 40.0,
+  "max_voltage_diff_volts": 50.0,
+  "anomaly_report_window": "10m",
+  "work_order_dispatch_window": "4h",
+  "work_order_close_window": "24h",
+  "inspection_interval": "1h",
+  "inspection_duration": "15m",
+  "black_start_max_retries": 3,
+  "worker_tick_interval": "30s"
+}
