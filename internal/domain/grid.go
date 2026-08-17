@@ -166,8 +166,6 @@ func (m *GridStateMachine) applySideEffects(ev GridEvent, next GridState) {
 	case StateOffGridRunning:
 		// During islanding, non-essential (non-guaranteed-supply) loads are shed.
 		m.snap.LoadsShed = true
-	case StateSynchronizing:
-		m.snap.LoadsShed = false
 	case StateGridConnected:
 		m.snap.LoadsShed = false
 		m.snap.ActiveCabinID = ""
