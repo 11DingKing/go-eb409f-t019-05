@@ -167,7 +167,12 @@ func (m *GridStateMachine) applySideEffects(ev GridEvent, next GridState) {
 		// During islanding, non-essential (non-guaranteed-supply) loads are shed.
 		m.snap.LoadsShed = true
 	case StateSynchronizing:
-		m.snap.LoadsShed = false
+		// Synchronisation only requests the tie-breaker close; until the grid is
+		// actually reconnected the island still runs on storage alone, so the
+		// non-essential loads must stay shed. The active grid-forming cabin and
+		// branch are intentionally left untouched so the island is not dropped
+		// mid-sync.
+		m.snap.LoadsShed = true
 	case StateGridConnected:
 		m.snap.LoadsShed = false
 		m.snap.ActiveCabinID = ""
